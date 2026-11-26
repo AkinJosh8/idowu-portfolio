@@ -1,13 +1,13 @@
 
-# Idowu Akinleye — Frontend Developer
+# Idowu Akinleye - Frontend Developer
 
-Personal portfolio website showcasing my frontend development projects, technical skills, experience and services.
+Personal portfolio website showcasing my frontend development projects, technical skills, experience, and services.
 
 ## About
 
-I'm a Frontend Developer focused on building responsive, functional and user-friendly digital experiences using modern web technologies.
+I'm a Frontend Developer focused on building responsive, functional, and user-friendly digital experiences using modern web technologies.
 
-This portfolio brings together selected personal projects, client work and contributions to team projects.
+This portfolio brings together selected personal projects, client work, and contributions to team projects.
 
 ## Tech Stack
 
