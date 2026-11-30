@@ -11,25 +11,33 @@ type Project = {
   visualLabel: string
   visualStyle: string
   size: string
+  image: string
   liveUrl: string
   githubUrl?: string
 }
 
 const projects: Project[] = [
   {
-  number: '01',
-  name: 'Chukks Kitchen',
-  category: 'Food Ordering Application',
+     number: '01',
+  name: 'Isty World',
+  category: 'Interactive Digital Experience',
   description:
-    'A responsive food ordering application built for a Nigerian food brand. Customers can explore meals, manage cart quantities, review orders and complete a checkout flow, with cart data persisted across browser sessions.',
-  contribution: 'Frontend design & development',
-  technologies: [ 'React 19', 'JavaScript','Vite', 'React Router', 'CSS3', 'LocalStorage',],
-  visualText: 'CHUKKS',
-  visualLabel: 'A better way to order food.',
-  visualStyle: 'from-orange-950 via-[#482313] to-[#17100c]',
+    'A personalised interactive birthday experience featuring guest wishes, a private passcode-protected room, animated memories, a surprise letter and an admin dashboard for managing submissions.',
+  contribution: 'Design & frontend development',
+  technologies: [
+    'React',
+    'JavaScript (ES6+)',
+    'CSS3',
+    'Framer Motion',
+    'Supabase',
+  ],
+  visualText: 'ISTY WORLD',
+  visualLabel: 'A celebration beyond the ordinary.',
+  visualStyle: 'from-rose-950 via-[#49202e] to-[#1c1017]',
   size: 'md:col-span-7',
-  liveUrl: 'https://chukks-kitchen.netlify.app/',
-  githubUrl: 'https://github.com/AkinJosh8/food-ordering',
+  image: '/images/projects/isty-world.png',
+  liveUrl: 'https://istyworld.netlify.app/',
+  githubUrl: 'https://github.com/AkinJosh8/isty-piece',
 },
 
   {
@@ -50,6 +58,7 @@ const projects: Project[] = [
     visualLabel: 'Mapping insights. Shaping places.',
     visualStyle: 'from-indigo-950 via-[#202044] to-[#11111c]',
     size: 'md:col-span-5',
+    image: '/images/projects/abdullah-portfolio.png',
     liveUrl: 'https://abdazeez-geospatial.netlify.app/',
     githubUrl: 'https://github.com/AkinJosh8/abdullah-geospatial-portfolio'
   },
@@ -71,31 +80,27 @@ const projects: Project[] = [
   visualLabel: 'Delivery, made simpler.',
   visualStyle: 'from-emerald-950 via-[#123b35] to-[#101b19]',
   size: 'md:col-span-5',
+  image: '/images/projects/traksend.png',
   liveUrl: 'https://traksend.com/',
-  githubUrl: 'https://github.com/cogitator28/TrakSend',
 },
 
  
 {
   number: '04',
-  name: 'Isty World',
-  category: 'Interactive Digital Experience',
+  name: 'Chukks Kitchen',
+  category: 'Food Ordering Application',
   description:
-    'A personalised interactive birthday experience featuring guest wishes, a private passcode-protected room, animated memories, a surprise letter and an admin dashboard for managing submissions.',
-  contribution: 'Design & frontend development',
-  technologies: [
-    'React',
-    'JavaScript (ES6+)',
-    'CSS3',
-    'Framer Motion',
-    'Supabase',
-  ],
-  visualText: 'ISTY WORLD',
-  visualLabel: 'A celebration beyond the ordinary.',
-  visualStyle: 'from-rose-950 via-[#49202e] to-[#1c1017]',
+    'A responsive food ordering application built for a Nigerian food brand. Customers can explore meals, manage cart quantities, review orders and complete a checkout flow, with cart data persisted across browser sessions.',
+  contribution: 'Frontend design & development',
+  technologies: [ 'React 19', 'JavaScript','Vite', 'React Router', 'CSS3', 'LocalStorage',],
+  visualText: 'CHUKKS',
+  visualLabel: 'A better way to order food.',
+  visualStyle: 'from-orange-950 via-[#482313] to-[#17100c]',
   size: 'md:col-span-7',
-  liveUrl: 'https://istyworld.netlify.app/',
-  githubUrl: 'https://github.com/AkinJosh8/isty-piece',
+  image: '/images/projects/chukks-kitchen.png',
+  liveUrl: 'https://chukks-kitchen.netlify.app/',
+  githubUrl: 'https://github.com/AkinJosh8/food-ordering',
+ 
 },
 {
   number: '05',
@@ -115,11 +120,11 @@ const projects: Project[] = [
   visualText: 'AKJ WEATHER',
   visualLabel: 'Weather information, at a glance.',
   visualStyle: 'from-sky-950 via-[#163b56] to-[#101923]',
-  size: 'md:col-span-7',
+  size: 'md:col-span-6 md:col-start-4',
+  image: '/images/projects/akj-weather.png',
   liveUrl: 'https://akj-weather.netlify.app/',
   githubUrl: 'https://github.com/AkinJosh8/weather-app',
 },
-
 ]
 
 const SelectedWork = () => {
@@ -151,39 +156,20 @@ const SelectedWork = () => {
               key={project.number}
               className={`${project.size} group`}
             >
-              {/* Project visual */}
-              <div
-                className={`relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br p-7 sm:min-h-[340px] sm:p-10 ${project.visualStyle}`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs uppercase tracking-[0.2em] text-white/60">
-                    Project {project.number}
-                  </span>
-
-                  <span className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/70">
-                    {project.category}
-                  </span>
-                </div>
-
-                <div className="relative z-10">
-                  <p className="mb-3 text-xs uppercase tracking-[0.25em] text-white/50">
-                    {project.visualLabel}
-                  </p>
-
-                  <h3 className="font-heading text-4xl font-bold tracking-tight text-white sm:text-6xl">
-                    {project.visualText}
-                    <span className="text-accent">.</span>
-                  </h3>
-                </div>
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-24 -right-12 h-64 w-64 rounded-full border border-white/10 transition-transform duration-700 group-hover:scale-125"
+             {/* Project visual */}
+              <div className="group/image relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-card">
+                <img
+                  src={project.image}
+                  alt={`${project.name} website screenshot`}
+                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover/image:scale-105"
+                  loading="lazy"
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-16 -right-4 h-44 w-44 rounded-full border border-white/10"
-                />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+
+                <span className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-xs text-white backdrop-blur-md">
+                  {project.number}
+                </span>
               </div>
 
               {/* Project information */}
@@ -217,7 +203,31 @@ const SelectedWork = () => {
                     >
                       {technology}
                     </span>
+                    
                   ))}
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+  <a
+    href={project.liveUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-semibold text-background transition-transform hover:-translate-y-0.5"
+  >
+    Live Preview
+    <ArrowUpRight size={15} />
+  </a>
+
+  {project.githubUrl && (
+    <a
+      href={project.githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+    >
+      Source Code
+      <ArrowUpRight size={15} />
+    </a>
+  )}
+</div>
                 </div>
               </div>
             </article>
