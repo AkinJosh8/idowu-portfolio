@@ -1,3 +1,5 @@
+import ScrollReveal from '../components/ScrollReveal'
+
 const technologyGroups = [
   {
     category: 'Frontend Development',
@@ -19,13 +21,13 @@ const technologyGroups = [
 function Technologies() {
   return (
     <section
-      id="technologies"
       aria-labelledby="technologies-heading"
-      className="border-t border-border px-6 py-28 md:py-36"
+      className="border-t border-border px-6 py-20 md:py-24"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
-        <div className="mb-16">
+        <ScrollReveal  className="mb-16">
+        <div>
           <p className="mb-5 text-sm font-medium uppercase tracking-[0.25em] text-accent">
             Technologies & Tools
           </p>
@@ -43,39 +45,43 @@ function Technologies() {
             interactive web applications and functional digital experiences.
           </p>
         </div>
+        </ScrollReveal>
 
+        
         {/* Technology groups */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {technologyGroups.map((group, index) => (
-            <article
-              key={group.category}
-              className="rounded-2xl border border-border bg-card p-7 transition-colors duration-300 hover:border-accent/40 md:p-8"
+<div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+  {technologyGroups.map((group, index) => (
+    <ScrollReveal
+      key={group.category}
+      delay={index * 0.12}
+    >
+      <article className="h-full rounded-2xl border border-border bg-card p-7 transition-colors duration-300 hover:border-accent/40 md:p-8">
+        <span className="mb-8 block text-sm font-medium text-accent">
+          0{index + 1}
+        </span>
+
+        <h3 className="mb-3 font-heading text-xl font-semibold text-foreground">
+          {group.category}
+        </h3>
+
+        <p className="mb-8 text-sm leading-7 text-muted">
+          {group.description}
+        </p>
+
+        <div className="flex flex-wrap gap-2">
+          {group.technologies.map((technology) => (
+            <span
+              key={technology}
+              className="rounded-full border border-border px-3 py-2 text-xs font-medium text-foreground transition-colors duration-300 hover:border-accent hover:text-accent"
             >
-              <span className="mb-8 block text-sm font-medium text-accent">
-                0{index + 1}
-              </span>
-
-              <h3 className="mb-3 font-heading text-xl font-semibold text-foreground">
-                {group.category}
-              </h3>
-
-              <p className="mb-8 text-sm leading-7 text-muted">
-                {group.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                {group.technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="rounded-full border border-border px-3 py-2 text-xs font-medium text-foreground transition-colors duration-300 hover:border-accent hover:text-accent"
-                  >
-                    {technology}
-                  </span>
-                ))}
-              </div>
-            </article>
+              {technology}
+            </span>
           ))}
         </div>
+      </article>
+    </ScrollReveal>
+  ))}
+</div>
       </div>
     </section>
   )

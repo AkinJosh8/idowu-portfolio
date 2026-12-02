@@ -1,28 +1,27 @@
 import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import LazySection from './components/LazySection'
 import Hero from './sections/Hero'
-import SelectedWork from './sections/SelectedWork'
-import About from './sections/About'
-import Technologies from './sections/Technologies'
-import Experience from './sections/Experience'
-import Education from './sections/Education'
-import Certification from './sections/Certification'
-import Services from './sections/Services'
-import Contact from './sections/Contact'
+
+
 
 function App() {
   return (
+    <>
     <main className="min-h-screen bg-background">
       <Navbar />
       <Hero />
-      <SelectedWork />
-      <About />
-      <Technologies />
-      <Experience />
-      <Education />
-      <Certification />
-      <Services />
-      <Contact />
+      <LazySection id="work" importComponent={() => import('./sections/SelectedWork')} />
+      <LazySection id="about" importComponent={() => import('./sections/About')} />
+      <LazySection id="technologies" importComponent={() => import('./sections/Technologies')} />
+      <LazySection id="experience" importComponent={() => import('./sections/Experience')} />
+      <LazySection id="education" importComponent={() => import('./sections/Education')} />
+      <LazySection id="certifications" importComponent={() => import('./sections/Certification')} />
+      <LazySection id="services" importComponent={() => import('./sections/Services')} />
+      <LazySection id="contact" importComponent={() => import('./sections/Contact')} />
     </main>
+    <Footer />
+    </>
   )
 }
 

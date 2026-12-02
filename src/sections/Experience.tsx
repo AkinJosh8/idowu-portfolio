@@ -1,3 +1,5 @@
+import ScrollReveal from '../components/ScrollReveal'
+
 type ExperienceItem = {
   number: string
   role: string
@@ -17,8 +19,7 @@ const experiences: ExperienceItem[] = [
     period: 'Present',
     type: 'Development Team',
     workMode: 'Remote',
-    description:
-      'Contributing to the ongoing development of a logistics and delivery management platform. Working within an existing React and TypeScript codebase to implement frontend updates, maintain functionality and improve user experience.',
+    description: 'Contributing to the ongoing development of a logistics and delivery management platform. Working within an existing React and TypeScript codebase to implement frontend updates, maintain functionality and improve user experience.',
     skills: ['React', 'TypeScript', 'Tailwind CSS', 'Team Collaboration'],
   },
   {
@@ -28,8 +29,7 @@ const experiences: ExperienceItem[] = [
     period: 'Feb 2026 - Apr 2026',
     type: 'Internship',
     workMode: 'Remote',
-    description:
-      'Gained practical frontend development experience through building responsive web interfaces, translating design concepts into functional components and working with modern frontend technologies.',
+    description: 'Gained practical frontend development experience through building responsive web interfaces, translating design concepts into functional components and working with modern frontend technologies.',
     skills: ['React', 'JavaScript', 'HTML', 'CSS', 'Responsive Design'],
   },
   {
@@ -39,8 +39,7 @@ const experiences: ExperienceItem[] = [
     period: 'Apr 2025 - Mar 2026',
     type: 'National Youth Service Corps',
     workMode: 'On-site',
-    description:
-      'Developed and improved frontend development skills through practical web development tasks, working with website interfaces and applying HTML, CSS and JavaScript to build functional user experiences.',
+    description: 'Developed and improved frontend development skills through practical web development tasks, working with website interfaces and applying HTML, CSS and JavaScript to build functional user experiences.',
     skills: ['HTML', 'CSS', 'JavaScript', 'Frontend Development'],
   },
   {
@@ -50,8 +49,7 @@ const experiences: ExperienceItem[] = [
     period: 'Sep 2023 - Feb 2024',
     type: 'Internship',
     workMode: 'On-site',
-    description:
-      'Gained practical exposure to urban and regional planning processes, spatial development considerations and professional planning activities.',
+    description: 'Gained practical exposure to urban and regional planning processes, spatial development considerations and professional planning activities.',
     skills: ['Urban Planning', 'Research', 'Analysis', 'Documentation'],
   },
 ]
@@ -59,13 +57,13 @@ const experiences: ExperienceItem[] = [
 function Experience() {
   return (
     <section
-      id="experience"
       aria-labelledby="experience-heading"
-      className="border-t border-border px-6 py-28 md:py-36"
+      className="border-t border-border px-6 py-20 md:py-24"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
-        <div className="mb-16 max-w-2xl">
+        <ScrollReveal className="mb-16">
+        <div>
           <p className="mb-5 text-sm font-medium uppercase tracking-[0.25em] text-accent">
             Experience
           </p>
@@ -83,67 +81,70 @@ function Experience() {
             collaborative projects and practical industry experience.
           </p>
         </div>
+        </ScrollReveal>
 
         {/* Experience timeline */}
-        <div className="border-t border-border">
-          {experiences.map((experience) => (
-            <article
-              key={experience.number}
-              className="grid grid-cols-1 gap-6 border-b border-border py-10 md:grid-cols-12 md:gap-10 md:py-12"
-            >
-              {/* Number and period */}
-              <div className="flex justify-between md:col-span-3 md:block">
-                <span className="text-sm font-medium text-accent">
-                  {experience.number}
-                </span>
+<div className="border-t border-border">
+  {experiences.map((experience, index) => (
+    <ScrollReveal
+      key={experience.number}
+      delay={index * 0.12}
+    >
+      <article className="grid grid-cols-1 gap-6 border-b border-border py-10 md:grid-cols-12 md:gap-10 md:py-12">
+        {/* Number and period */}
+        <div className="flex justify-between md:col-span-3 md:block">
+          <span className="text-sm font-medium text-accent">
+            {experience.number}
+          </span>
 
-                <p className="text-sm text-muted md:mt-5">
-                  {experience.period}
-                </p>
-              </div>
-
-              {/* Role and description */}
-              <div className="md:col-span-9">
-                <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                  <div>
-                    <h3 className="font-heading text-2xl font-semibold text-foreground">
-                      {experience.role}
-                    </h3>
-
-                    <p className="mt-2 text-base text-muted">
-                      {experience.organisation}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="w-fit rounded-full border border-border px-3 py-1.5 text-xs text-muted">
-                        {experience.type}
-                    </span>
-
-                    <span className="w-fit rounded-full border border-border px-3 py-1.5 text-xs text-muted">
-                        {experience.workMode}
-                    </span>
-                 </div>
-                </div>
-
-                <p className="max-w-3xl text-sm leading-8 text-muted">
-                  {experience.description}
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {experience.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-border px-3 py-1.5 text-xs text-muted"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
+          <p className="text-sm text-muted md:mt-5">
+            {experience.period}
+          </p>
         </div>
+
+        {/* Role and description */}
+        <div className="md:col-span-9">
+          <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+            <div>
+              <h3 className="font-heading text-2xl font-semibold text-foreground">
+                {experience.role}
+              </h3>
+
+              <p className="mt-2 text-base text-muted">
+                {experience.organisation}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="w-fit rounded-full border border-border px-3 py-1.5 text-xs text-muted">
+                {experience.type}
+              </span>
+
+              <span className="w-fit rounded-full border border-border px-3 py-1.5 text-xs text-muted">
+                {experience.workMode}
+              </span>
+            </div>
+          </div>
+
+          <p className="max-w-3xl text-sm leading-8 text-muted">
+            {experience.description}
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {experience.skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-border px-3 py-1.5 text-xs text-muted"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      </article>
+    </ScrollReveal>
+  ))}
+</div>
       </div>
     </section>
   )

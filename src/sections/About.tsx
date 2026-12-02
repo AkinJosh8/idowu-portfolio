@@ -1,14 +1,19 @@
+import ScrollReveal from '../components/ScrollReveal'
+
 function About() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="border-t border-border px-6 py-28 md:py-36">
+    <section aria-labelledby="about-heading" className="border-t border-border px-6 py-20 md:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
-        <div className="md:col-span-5">
-          <p className="mb-5 text-sm font-medium uppercase tracking-[0.25em] text-accent">  About Me </p>
-          <h2 id="about-heading" className="font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
-            More than just <span className="text-muted"> writing code.</span>
-          </h2>
-        </div>
-        <div className="flex flex-col gap-6 md:col-span-7">
+        <ScrollReveal className="md:col-span-5">
+          <div className="md:col-span-5">
+            <p className="mb-5 text-sm font-medium uppercase tracking-[0.25em] text-accent">  About Me </p>
+            <h2 id="about-heading" className="font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
+              More than just <span className="text-muted"> writing code.</span>
+            </h2>
+          </div>
+        </ScrollReveal>
+        <ScrollReveal delay={0.15} className="md:col-span-7">
+        <div className="flex flex-col gap-6">
           <p className="text-lg leading-9 text-foreground">
             I'm Idowu Akinleye, a Frontend Developer based in Nigeria,
             focused on building responsive websites and interactive web
@@ -43,6 +48,7 @@ function About() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   )

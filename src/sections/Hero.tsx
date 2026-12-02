@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 
 const Hero = () => {
   return (
@@ -41,15 +42,31 @@ const Hero = () => {
 
       <div className="mt-20 flex items-center justify-between border-t border-border pt-6">
         <div className="flex items-center gap-5 text-muted">
-          <a href="https://github.com/AkinJosh8" target="_blank" rel="noreferrer" aria-label="GitHub">
-            {/* <GithubIcon size={20} /> */}
+          <a
+            href="https://github.com/AkinJosh8"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="transition-colors hover:text-accent"
+          >
+            <FaGithub size={20} />
           </a>
-          <a href="https://linkedin.com/in/idowu-akinleye-6a4156358" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            {/* <LinkedinIcon size={20} /> */}
+
+          <a
+            href="https://www.linkedin.com/in/idowu-akinleye/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+            className="transition-colors hover:text-accent"
+          >
+            <FaLinkedinIn size={20} />
           </a>
         </div>
 
-        <a href="#work" className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted">
+        <a
+          href="#work"
+          className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted"
+        >
           Scroll to explore
           <ArrowDown size={16} />
         </a>

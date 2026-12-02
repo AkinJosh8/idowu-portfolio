@@ -1,9 +1,9 @@
-
 import { useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import ReCAPTCHA from 'react-google-recaptcha'
 import { ArrowUpRight, Mail } from 'lucide-react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
+import ScrollReveal from '../components/ScrollReveal'
 
 const contactLinks = [
   {
@@ -108,107 +108,61 @@ function Contact() {
   }
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="border-t border-border px-6 py-28 md:py-36"
-    >
+    <section aria-labelledby="contact-heading" className="border-t border-border px-6 py-20 md:py-24" >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-16">
+        <ScrollReveal className="mb-16">
           <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-accent">
             Get In Touch
           </p>
-
-          <h2
-            id="contact-heading"
-            className="font-heading text-3xl font-semibold tracking-tight md:text-5xl"
-          >
+          <h2 id="contact-heading" className="font-heading text-3xl font-semibold tracking-tight md:text-5xl">
             Let's work together<span className="text-accent">.</span>
           </h2>
-
           <p className="mt-5 max-w-xl text-base leading-7 text-muted">
             Have a project in mind, an opportunity to discuss, or just want
             to connect? I'd be happy to hear from you.
           </p>
-        </div>
-
+        </ScrollReveal>
         <div className="grid gap-16 md:grid-cols-2 md:gap-20">
-          <div>
-            <h3 className="font-heading text-xl font-semibold">
-              Let's start a conversation.
-            </h3>
-
+          <ScrollReveal delay={0.1}>
+            <h3 className="font-heading text-xl font-semibold"> Let's start a conversation.</h3>
             <p className="mt-4 max-w-md text-sm leading-7 text-muted">
               Whether you're looking to build a website, improve an existing
               interface or discuss a frontend opportunity, feel free to reach out.
             </p>
 
             <div className="mt-10 space-y-6">
-              {contactLinks.map((link) => {
-                const Icon = link.icon
+              
+            {contactLinks.map((link) => {
+            const Icon = link.icon
 
-                return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target={link.label === 'Email' ? undefined : '_blank'}
-                    rel={
-                      link.label === 'Email'
-                        ? undefined
-                        : 'noopener noreferrer'
-                    }
-                    className="group flex items-center gap-4"
-                  >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors duration-300 group-hover:border-accent">
-                      <Icon
-                        size={18}
-                        className="text-muted transition-colors group-hover:text-accent"
-                      />
-                    </div>
-
-                    <div className="flex-1">
-                      <p className="text-xs text-muted">{link.label}</p>
-                      <p className="mt-1 text-sm font-medium">
-                        {link.value}
-                      </p>
-                    </div>
-
-                    <ArrowUpRight
-                      size={17}
-                      className="text-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent"
-                    />
-                  </a>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="border border-border bg-surface p-6 md:p-8">
-            <h3 className="font-heading text-xl font-semibold">
-              Send me a message
-            </h3>
-
-            <p className="mt-2 text-sm leading-6 text-muted">
-              Tell me a little about what you have in mind.
-            </p>
-
-            <form
-              ref={formRef}
-              onSubmit={handleSubmit}
-              className="mt-8 space-y-6"
-            >
+            return (
+              <a key={link.label} href={link.href} target={link.label === 'Email' ? undefined : '_blank'} rel={
+                link.label === 'Email' ? undefined : 'noopener noreferrer' }
+                  className="group flex items-center gap-4 rounded-xl p-2 -mx-2 transition-all duration-300 hover:bg-white/[0.03] active:scale-[0.98]" >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-accent group-hover:bg-accent/10">
+                    <Icon size={18} className="text-muted transition-all duration-300 group-hover:scale-110 group-hover:text-accent" />
+                  </div>
+                <div className="flex-1">
+                  <p className="text-xs text-muted">{link.label}</p>
+                  <p className="mt-1 text-sm font-medium transition-colors duration-300 group-hover:text-accent">
+                   {link.value}
+                  </p>
+                </div>
+                  <ArrowUpRight size={17} className="shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" /> </a>
+                  )})}
+                </div>
+            </ScrollReveal>
+          <ScrollReveal delay={0.2}>
+            <div className="border border-border bg-surface p-6 md:p-8">
+            <h3 className="font-heading text-xl font-semibold">Send me a message</h3>
+            <p className="mt-2 text-sm leading-6 text-muted"> Tell me a little about what you have in mind.</p>
+            <form ref={formRef} onSubmit={handleSubmit} className="mt-8 space-y-6">
               {/* Honeypot field for basic bot detection */}
-              <div
-                aria-hidden="true"
-                className="absolute -left-[9999px]"
-              >
+              <div aria-hidden="true" className="absolute -left-[9999px]" >
                 <label htmlFor="company_website">
                   Leave this field empty
                 </label>
-                <input
-                  id="company_website"
-                  name="company_website"
-                  type="text"
+                <input id="company_website" name="company_website" type="text"
                   tabIndex={-1}
                   autoComplete="off"
                 />
@@ -336,8 +290,8 @@ function Contact() {
                   </p>
                 )}
               </div>
-            </form>
-          </div>
+            </form></div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

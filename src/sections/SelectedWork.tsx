@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
+import ScrollReveal from '../components/ScrollReveal'
 
 type Project = {
   number: string
@@ -129,9 +130,10 @@ const projects: Project[] = [
 
 const SelectedWork = () => {
   return (
-    <section id="work" className="border-t border-border px-6 py-28 md:py-36">
+    <section className="border-t border-border px-6 py-20 md:py-24">
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
+        <ScrollReveal>
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="mb-5 text-sm font-medium uppercase tracking-[0.25em] text-accent">
@@ -148,14 +150,13 @@ const SelectedWork = () => {
             turned ideas into functional, user-focused web experiences.
           </p>
         </div>
+        </ScrollReveal>
 
         {/* Project grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-          {projects.map((project) => (
-            <article
-              key={project.number}
-              className={`${project.size} group`}
-            >
+          {projects.map((project, index) => (
+            <ScrollReveal key={project.number} delay={index * 0.1} className={project.size}>
+            <article className= "group">
              {/* Project visual */}
               <div className="group/image relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-card">
                 <img
@@ -205,15 +206,19 @@ const SelectedWork = () => {
                     </span>
                     
                   ))}
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                  
+<div className="flex flex-wrap items-center gap-3 pt-2">
   <a
     href={project.liveUrl}
     target="_blank"
     rel="noopener noreferrer"
-    className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-semibold text-background transition-transform hover:-translate-y-0.5"
+    className="group/link inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(255,130,37,0.2)] active:scale-95"
   >
     Live Preview
-    <ArrowUpRight size={15} />
+    <ArrowUpRight
+      size={15}
+      className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+    />
   </a>
 
   {project.githubUrl && (
@@ -221,16 +226,21 @@ const SelectedWork = () => {
       href={project.githubUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+      className="group/link inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-xs font-medium text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent active:scale-95"
     >
       Source Code
-      <ArrowUpRight size={15} />
+      <ArrowUpRight
+        size={15}
+        className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+      />
     </a>
   )}
 </div>
+
                 </div>
               </div>
             </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>

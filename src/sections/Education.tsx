@@ -1,15 +1,20 @@
+import ScrollReveal from '../components/ScrollReveal'
+
 function Education() {
   return (
-    <section id="education" aria-labelledby="education-heading" className="border-t border-border px-6 py-28 md:py-36">
+    <section aria-labelledby="education-heading" className="border-t border-border px-6 py-20 md:py-24">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-16">
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-accent">
-            Academic Background
-          </p>
-          <h2 id="education-heading" className="font-heading text-3xl font-semibold tracking-tight md:text-5xl" >
-            Education<span className="text-accent">.</span>
-          </h2>
-        </div>
+        <ScrollReveal className="mb-16">
+          <div>
+            <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-accent">
+              Academic Background
+            </p>
+            <h2 id="education-heading" className="font-heading text-3xl font-semibold tracking-tight md:text-5xl" >
+              Education<span className="text-accent">.</span>
+            </h2>
+          </div>
+        </ScrollReveal>
+        <ScrollReveal delay={0.15}>
         <div className="grid gap-8 border-t border-border py-8 md:grid-cols-[1fr_2fr]">
           <div>
             <p className="text-sm text-muted">2018 - 2024</p>
@@ -31,6 +36,7 @@ function Education() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   )
