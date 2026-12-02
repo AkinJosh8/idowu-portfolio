@@ -36,7 +36,7 @@ const projects: Project[] = [
   visualLabel: 'A celebration beyond the ordinary.',
   visualStyle: 'from-rose-950 via-[#49202e] to-[#1c1017]',
   size: 'md:col-span-7',
-  image: '/images/projects/isty-world.png',
+  image: '/images/projects/isty-world.webp',
   liveUrl: 'https://istyworld.netlify.app/',
   githubUrl: 'https://github.com/AkinJosh8/isty-piece',
 },
@@ -59,12 +59,10 @@ const projects: Project[] = [
     visualLabel: 'Mapping insights. Shaping places.',
     visualStyle: 'from-indigo-950 via-[#202044] to-[#11111c]',
     size: 'md:col-span-5',
-    image: '/images/projects/abdullah-portfolio.png',
+    image: '/images/projects/abdullah-portfolio.webp',
     liveUrl: 'https://abdazeez-geospatial.netlify.app/',
     githubUrl: 'https://github.com/AkinJosh8/abdullah-geospatial-portfolio'
   },
-
-  
 {
   number: '03',
   name: 'TrakSend',
@@ -81,11 +79,10 @@ const projects: Project[] = [
   visualLabel: 'Delivery, made simpler.',
   visualStyle: 'from-emerald-950 via-[#123b35] to-[#101b19]',
   size: 'md:col-span-5',
-  image: '/images/projects/traksend.png',
+  image: '/images/projects/traksend.webp',
   liveUrl: 'https://traksend.com/',
 },
 
- 
 {
   number: '04',
   name: 'Chukks Kitchen',
@@ -98,7 +95,7 @@ const projects: Project[] = [
   visualLabel: 'A better way to order food.',
   visualStyle: 'from-orange-950 via-[#482313] to-[#17100c]',
   size: 'md:col-span-7',
-  image: '/images/projects/chukks-kitchen.png',
+  image: '/images/projects/chukks-kitchen.webp',
   liveUrl: 'https://chukks-kitchen.netlify.app/',
   githubUrl: 'https://github.com/AkinJosh8/food-ordering',
  
@@ -122,7 +119,7 @@ const projects: Project[] = [
   visualLabel: 'Weather information, at a glance.',
   visualStyle: 'from-sky-950 via-[#163b56] to-[#101923]',
   size: 'md:col-span-6 md:col-start-4',
-  image: '/images/projects/akj-weather.png',
+  image: '/images/projects/akj-weather.webp',
   liveUrl: 'https://akj-weather.netlify.app/',
   githubUrl: 'https://github.com/AkinJosh8/weather-app',
 },
