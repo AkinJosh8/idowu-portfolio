@@ -1,60 +1,76 @@
+# Idowu Akinleye | Frontend Developer
 
-# Idowu Akinleye - Frontend Developer
+Personal portfolio showcasing my frontend development projects, technical skills, professional experience, and services.
 
-Personal portfolio website showcasing my frontend development projects, technical skills, experience, and services.
+**Live Website:** [idowu-portfolio.netlify.app](https://idowu-portfolio.netlify.app/)
 
 ## About
 
-I'm a Frontend Developer focused on building responsive, functional, and user-friendly digital experiences using modern web technologies.
+I'm Idowu Akinleye, a Frontend Developer based in Nigeria, focused on building responsive websites and interactive web applications.
 
-This portfolio brings together selected personal projects, client work, and contributions to team projects.
+I work primarily with React, JavaScript, and TypeScript, turning ideas and designs into functional, accessible, and user-friendly digital experiences.
+
+This portfolio showcases selected personal projects, freelance client work, and contributions to collaborative development projects.
 
 ## Tech Stack
 
-- React
-- TypeScript
-- JavaScript
-- Tailwind CSS
-- Vite
-- Motion
+- **Frontend:** React, TypeScript, JavaScript, Tailwind CSS
+- **Build Tool:** Vite
+- **Animations:** Motion
+- **Development Tools:** Git, GitHub, VS Code
 
 ## Features
 
-- Responsive design
-- Selected project showcase
-- Project details and live previews
-- Professional experience and skills
+- Responsive design across desktop, tablet, and mobile devices
+- Selected projects with descriptions, technologies, and live previews
+- Individual project details
+- Professional experience and education
+- Technical skills and certifications
 - Services and contact information
+- Functional contact form
 
 ## Getting Started
 
-Clone the repository:
+To run this project locally, follow these steps.
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/AkinJosh8/idowu-portfolio.git
 ```
 
-Navigate into the project:
+**2. Navigate into the project directory**
 
 ```bash
 cd idowu-portfolio
 ```
 
-Install dependencies:
+**3. Install dependencies**
 
 ```bash
 npm install
 ```
 
-Start the development server:
+**4. Start the development server**
 
 ```bash
 npm run dev
 ```
 
+The application will be available at the local development URL displayed in your terminal.
+
 ## Author
 
-**Idowu Akinleye**
+**Idowu Akinleye**  
+Frontend Developer
 
-- GitHub: [@AkinJosh8](https://github.com/AkinJosh8)
-- LinkedIn: [Idowu Akinleye](https://linkedin.com/in/idowu-akinleye)
+- **Portfolio:** [idowu-portfolio.netlify.app](https://idowu-portfolio.netlify.app/)
+- **GitHub:** [@AkinJosh8](https://github.com/AkinJosh8)
+- **LinkedIn:** [Idowu Akinleye](https://linkedin.com/in/idowu-akinleye-6a4156358)
