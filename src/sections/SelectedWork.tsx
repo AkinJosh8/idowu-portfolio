@@ -209,8 +209,8 @@ const SelectedWork = () => {
     href={project.liveUrl}
     target="_blank"
     rel="noopener noreferrer"
-    className="group/link inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(255,130,37,0.2)] active:scale-95"
-  >
+    aria-label={`View ${project.name} live preview`}
+    className="group/link inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-semibold text-[#090909] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(255,130,37,0.2)] active:scale-95" >
     Live Preview
     <ArrowUpRight
       size={15}

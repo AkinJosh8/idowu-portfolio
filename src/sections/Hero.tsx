@@ -25,7 +25,7 @@ const Hero = () => {
         <div className="flex flex-wrap items-center gap-4">
           <a
             href="#work"
-            className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-background transition-transform hover:-translate-y-1"
+            className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[#090909] transition-transform hover:-translate-y-1"
           >
             Explore My Work
             <ArrowUpRight size={18} />
