@@ -3,8 +3,6 @@ import Footer from './components/Footer'
 import LazySection from './components/LazySection'
 import Hero from './sections/Hero'
 
-
-
 function App() {
   return (
     <>

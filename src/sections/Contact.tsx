@@ -29,33 +29,22 @@ const contactLinks = [
 function Contact() {
   const formRef = useRef<HTMLFormElement>(null)
   const recaptchaRef = useRef<ReCAPTCHA>(null)
-
-  const [status, setStatus] = useState<
-    'idle' | 'sending' | 'success' | 'error'
-  >('idle')
-
+  const [status, setStatus] = useState< 'idle' | 'sending' | 'success' | 'error'> ('idle')
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
-
   const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY
-
   const handleCaptchaChange = (token: string | null) => {
     setCaptchaToken(token)
   }
-
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-
     const form = formRef.current
 
     if (!form || status === 'sending') return
-
     // Honeypot: ignore submissions made by bots that fill this hidden field.
     const honeypot = form.elements.namedItem(
       'company_website',
     ) as HTMLInputElement | null
-
     if (honeypot?.value) return
-
     if (!captchaToken) {
       setStatus('error')
       return
@@ -70,37 +59,29 @@ function Contact() {
       setStatus('error')
       return
     }
-
     setStatus('sending')
-
     try {
       // Collect form values and prepare the EmailJS template parameters.
       const templateParams = Object.fromEntries(
         new FormData(form).entries(),
       ) as Record<string, string>
-
       // Do not send the honeypot field to the email template.
       delete templateParams.company_website
-
       // EmailJS uses this property to verify the reCAPTCHA response.
       templateParams['g-recaptcha-response'] = captchaToken
-
       await emailjs.send(serviceId, templateId, templateParams, {
-        publicKey,
-        blockHeadless: true,
+        publicKey, blockHeadless: true,
         limitRate: {
           id: 'portfolio-contact',
           throttle: 10000,
         },
       })
-
       form.reset()
       recaptchaRef.current?.reset()
       setCaptchaToken(null)
       setStatus('success')
     } catch (error) {
       console.error('EmailJS submission failed:', error)
-
       recaptchaRef.current?.reset()
       setCaptchaToken(null)
       setStatus('error')
@@ -169,79 +150,38 @@ function Contact() {
               </div>
 
               <div>
-                <label
-                  htmlFor="name"
-                  className="mb-2 block text-sm font-medium"
-                >
-                  Your Name
-                </label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  maxLength={80}
-                  autoComplete="name"
-                  placeholder="Enter your name"
+                <label htmlFor="name" className="mb-2 block text-sm font-medium"> Your Name </label>
+                <input id="name" name="name" type="text" required maxLength={80} autoComplete="name" placeholder="Enter your name"
                   className="w-full border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent"
                 />
               </div>
-
               <div>
-                <label
-                  htmlFor="email"
-                  className="mb-2 block text-sm font-medium"
-                >
+                <label htmlFor="email" className="mb-2 block text-sm font-medium" >
                   Email Address
                 </label>
                 <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  maxLength={254}
-                  autoComplete="email"
-                  placeholder="Enter your email"
+                  id="email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="Enter your email"
                   className="w-full border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent"
                 />
               </div>
-
               <div>
-                <label
-                  htmlFor="subject"
-                  className="mb-2 block text-sm font-medium"
-                >
+                <label htmlFor="subject" className="mb-2 block text-sm font-medium" >
                   Subject
                 </label>
                 <input
-                  id="subject"
-                  name="subject"
-                  type="text"
-                  required
-                  maxLength={120}
-                  placeholder="What is this about?"
+                  id="subject" name="subject" type="text" required maxLength={120} placeholder="What is this about?"
                   className="w-full border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent"
                 />
               </div>
-
               <div>
-                <label
-                  htmlFor="message"
-                  className="mb-2 block text-sm font-medium"
-                >
+                <label htmlFor="message" className="mb-2 block text-sm font-medium" >
                   Message
                 </label>
                 <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  required
-                  maxLength={3000}
-                  placeholder="Tell me about your project or opportunity..."
+                  id="message" name="message" rows={5} required maxLength={3000} placeholder="Tell me about your project or opportunity..."
                   className="w-full resize-none border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent"
                 />
               </div>
-
               {/* Google reCAPTCHA verification */}
               <div className="space-y-3">
                 <p className="text-sm font-medium">
@@ -250,34 +190,21 @@ function Contact() {
 
                 {recaptchaSiteKey ? (
                   <ReCAPTCHA
-                    ref={recaptchaRef}
-                    sitekey={recaptchaSiteKey}
-                    onChange={handleCaptchaChange}
-                    onExpired={() => setCaptchaToken(null)}
-                    onErrored={() => setCaptchaToken(null)}
-                    theme="dark"
-                  />
-                ) : (
+                    ref={recaptchaRef} sitekey={recaptchaSiteKey} onChange={handleCaptchaChange} onExpired={() => setCaptchaToken(null)} onErrored={() => setCaptchaToken(null)} theme="dark"  />
+                    ) : (
                   <p className="text-sm text-red-400">
                     CAPTCHA is not configured. Please try again later.
                   </p>
                 )}
               </div>
               
-              <button
-                type="submit"
-                disabled={status === 'sending' || !captchaToken}
-                className="mx-auto inline-flex cursor-pointer items-center justify-center gap-2 bg-accent px-8 py-4 text-sm font-semibold text-background transition-colors hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-60"
-              >
+              <button type="submit" disabled={status === 'sending' || !captchaToken}
+                className="mx-auto inline-flex cursor-pointer items-center justify-center gap-2 bg-accent px-8 py-4 text-sm font-semibold text-background transition-colors hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-60" >
                 {status === 'sending' ? 'Sending...' : 'Send Message'}
                 <ArrowUpRight size={17} />
               </button>
 
-              <div
-                role="status"
-                aria-live="polite"
-                className="text-sm"
-              >
+              <div role="status" aria-live="polite" className="text-sm" >
                 {status === 'success' && (
                   <p className="text-green-500">
                     Your message has been sent successfully. Thank you for reaching out!
