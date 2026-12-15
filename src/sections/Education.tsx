@@ -30,9 +30,6 @@ function Education() {
               <span className="rounded-full border border-border px-4 py-2 text-sm text-foreground">
                 Second Class Upper Division
               </span>
-              <span className="rounded-full border border-border px-4 py-2 text-sm text-foreground">
-                CGPA: 3.88/5.00
-              </span>
             </div>
           </div>
         </div>
