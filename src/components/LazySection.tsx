@@ -9,7 +9,6 @@ interface LazySectionProps {
 function LazySection({ importComponent, id }: LazySectionProps) {
   const sectionRef = useRef<HTMLDivElement>(null)
   const [shouldLoad, setShouldLoad] = useState(false)
-
   const LazyComponent = useMemo(
     () => lazy(importComponent),
     [importComponent]
@@ -25,13 +24,8 @@ function LazySection({ importComponent, id }: LazySectionProps) {
           setShouldLoad(true)
           observer.disconnect()
         }},
-      {
-        rootMargin: '400px 0px',
-      }
-    )
-
+      { rootMargin: '400px 0px', })
     observer.observe(section)
-
     return () => observer.disconnect()
   }, [shouldLoad])
 

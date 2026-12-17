@@ -3,7 +3,6 @@ import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 
 function Footer() {
   const currentYear = new Date().getFullYear()
-
   return (
     <footer className="border-t border-border px-6 py-10">
       <div className="mx-auto max-w-7xl">
@@ -41,7 +40,7 @@ function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>  © {currentYear} Idowu Akinleye. All rights reserved.</p>
+          <p>  © {currentYear} Idowu Akinleye. All rights reserved. </p>
           <a href="#home" className="transition-colors hover:text-accent">
             Back to top ↑
           </a>
