@@ -24,14 +24,8 @@ const projects: Project[] = [
   category: 'Interactive Digital Experience',
   description:
     'A personalised interactive birthday experience featuring guest wishes, a private passcode-protected room, animated memories, a surprise letter and an admin dashboard for managing submissions.',
-  contribution: 'Design & frontend development',
-  technologies: [
-    'React',
-    'JavaScript (ES6+)',
-    'CSS3',
-    'Framer Motion',
-    'Supabase',
-  ],
+  contribution: 'CLIENT PROJECT / FULL-STACK FRONTEND DEVELOPMENT',
+  technologies: ['React', 'JavaScript (ES6+)', 'CSS3', 'Framer Motion','Supabase' ],
   visualText: 'ISTY WORLD',
   visualLabel: 'A celebration beyond the ordinary.',
   visualStyle: 'from-rose-950 via-[#49202e] to-[#1c1017]',
