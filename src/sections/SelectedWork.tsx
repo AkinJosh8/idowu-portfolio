@@ -19,7 +19,26 @@ type Project = {
 
 const projects: Project[] = [
   {
-     number: '01',
+  number: '01',
+  name: 'TrakSend',
+  category: 'Logistics & Delivery SaaS',
+  description:
+    'Contributing to the ongoing development of a logistics and delivery management platform as part of its frontend development team. My work involves navigating the existing codebase, maintaining frontend functionality and implementing updates to improve the product experience.',
+  contribution: 'Frontend Development Team',
+  technologies: [
+    'React',
+    'TypeScript',
+    'Tailwind CSS',
+  ],
+  visualText: 'TRAKSEND',
+  visualLabel: 'Delivery, made simpler.',
+  visualStyle: 'from-emerald-950 via-[#123b35] to-[#101b19]',
+  size: 'md:col-span-5',
+  image: '/images/projects/traksend.webp',
+  liveUrl: 'https://traksend.com/',
+},
+  {
+     number: '02',
   name: 'Isty World',
   category: 'Interactive Digital Experience',
   description:
@@ -36,7 +55,7 @@ const projects: Project[] = [
 },
 
   {
-    number: '02',
+    number: '03',
     name: 'Abdullah Azeez Portfolio',
     category: 'Geospatial & GIS Portfolio',
     description:
@@ -57,25 +76,6 @@ const projects: Project[] = [
     liveUrl: 'https://abdazeez-geospatial.netlify.app/',
     githubUrl: 'https://github.com/AkinJosh8/abdullah-geospatial-portfolio'
   },
-{
-  number: '03',
-  name: 'TrakSend',
-  category: 'Logistics & Delivery SaaS',
-  description:
-    'Contributing to the ongoing development of a logistics and delivery management platform as part of its frontend development team. My work involves navigating the existing codebase, maintaining frontend functionality and implementing updates to improve the product experience.',
-  contribution: 'Frontend Development Team',
-  technologies: [
-    'React',
-    'TypeScript',
-    'Tailwind CSS',
-  ],
-  visualText: 'TRAKSEND',
-  visualLabel: 'Delivery, made simpler.',
-  visualStyle: 'from-emerald-950 via-[#123b35] to-[#101b19]',
-  size: 'md:col-span-5',
-  image: '/images/projects/traksend.webp',
-  liveUrl: 'https://traksend.com/',
-},
 
 {
   number: '04',
